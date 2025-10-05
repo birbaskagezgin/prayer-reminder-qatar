@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Prayer Reminder Qatar</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2c3e50">
+</head>
+<body>
+  <h1>Prayer Reminder Qatar</h1>
+  <div id="location">Fetching location...</div>
+  <div id="prayer-times"></div>
+  <div id="countdown"></div>
+
+  <audio id="adhan" src="assets/adhan.mp3"></audio>
+
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("service-worker.js")
+          .then(reg => console.log("SW registered:", reg.scope))
+          .catch(err => console.log("SW registration failed:", err));
+      });
+    }
+  </script>
+</body>
+</html>
